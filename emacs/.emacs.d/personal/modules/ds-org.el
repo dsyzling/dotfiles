@@ -12,6 +12,7 @@
 ;;
 ;; org-mode customisation.
 ;;
+(require 'citar)
 (require 'org)
 (require 'all-the-icons)
 
