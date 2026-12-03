@@ -355,11 +355,11 @@
 ;; Ensure flycheck configured checkers are executed alongside the standard
 ;; lsp server - i.e. for Python Ruff and lsp (pyright) messages are combined.
 ;;
-(with-eval-after-load 'lsp-mode
-  (require 'lsp-diagnostics)
-  (lsp-diagnostics-lsp-checker-if-needed) ; defines the `lsp' checker lazily
-  ;; (t . ...) = run flycheck-lsp (ruff) even when lsp already reported errors
-  (flycheck-add-next-checker 'lsp '(t . flycheck-lsp)))
+;; (with-eval-after-load 'lsp-mode
+;;   (require 'lsp-diagnostics)
+;;   (lsp-diagnostics-lsp-checker-if-needed) ; defines the `lsp' checker lazily
+;;   ;; (t . ...) = run flycheck-lsp (ruff) even when lsp already reported errors
+;;   (flycheck-add-next-checker 'lsp '(t . flycheck-lsp)))
 
 ;; position flycheck messages buffer
 (setq display-buffer-alist
@@ -419,6 +419,9 @@
         
         ;; lsp-copilot - explicitly disable for now
         lsp-copilot-enabled nil
+        ;; Setting select to nil will use rules from toml file and
+        ;; push all ruff lint diagnostics through the lsp server
+        lsp-ruff-lint-select nil
         )
   ;; the modeline may require icons from lsp-treemacs and will fallback to
   ;; all-the-icons.
