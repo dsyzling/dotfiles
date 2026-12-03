@@ -36,6 +36,18 @@
    ;; '(font-lock-variable-face ((t (:inherit font-lock-function-face))))
    ))
 
+;; (custom-set-faces
+;;  ;; dark-ish green.
+;;  ;; '(org-scheduled-today ((t (:foreground "#93C572" :weight bold))))
+
+;;  ;; darker peach.
+;;  ;; '(org-scheduled-today ((t (:foreground "#ff8b3f" :weight bold))))
+;;  ;; mocha's peach. 
+;;  '(org-scheduled-today ((t (:foreground "#fab387" :weight bold))))
+ 
+;;  ;; '(org-scheduled-today ((t (:foreground "#f6a192" :weight bold))))
+;;  )
+
 (custom-set-faces
  ;; dark-ish green.
  ;; '(org-scheduled-today ((t (:foreground "#93C572" :weight bold))))
@@ -44,7 +56,29 @@
  ;; '(org-scheduled-today ((t (:foreground "#ff8b3f" :weight bold))))
  ;; mocha's peach. 
  '(org-scheduled-today ((t (:foreground "#fab387" :weight bold))))
- 
+
+ ;; org heading sizes - colours are inherited from the theme, add
+ ;; :foreground to any of these to override the catppuccin colour.
+ ;; Change :family to your preferred font (e.g. "Inter", "Helvetica").
+ '(org-level-1 ((t (:family "Sans Serif" :weight bold :height 1.4))))
+ '(org-level-2 ((t (:family "Sans Serif" :weight bold :height 1.25))))
+ '(org-level-3 ((t (:family "Sans Serif" :weight bold :height 1.15))))
+ '(org-level-4 ((t (:family "Sans Serif" :weight bold :height 1.05))))
+ '(org-level-5 ((t (:family "Sans Serif" :weight bold :height 1.0))))
+ '(org-level-6 ((t (:family "Sans Serif" :weight bold :height 1.0))))
+ '(org-level-7 ((t (:family "Sans Serif" :weight bold :height 1.0))))
+ '(org-level-8 ((t (:family "Sans Serif" :weight bold :height 1.0))))
+
+ ;; org-agenda dates and section headers to match document headings.
+ '(org-agenda-date ((t (:family "Sans Serif" :weight bold :height 1.15 :underline nil))))
+ '(org-agenda-date-today ((t (:family "Sans Serif" :weight bold :height 1.15 :underline nil))))
+ '(org-agenda-date-weekend ((t (:family "Sans Serif" :weight bold :height 1.15 :underline nil))))
+ '(org-agenda-structure ((t (:family "Sans Serif" :weight bold :height 1.25 :underline nil))))
+
+ ;; '(font-lock-function-name-face ((t (:slant italic))))
+  ;; Comments italic
+ ;; '(font-lock-comment-face ((t (:slant italic))))
+ ;; '(font-lock-variable-name-face ((t (:weight bold))))
  ;; '(org-scheduled-today ((t (:foreground "#f6a192" :weight bold))))
  )
 

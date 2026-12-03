@@ -20,6 +20,10 @@
 ;; Possible security issue - but I use this so much for research papers.
 (setq org-confirm-babel-evaluate nil)
 
+;; allow us to include source code into org mode docs and fontify
+(setq org-src-fontify-natively t)
+(setq org-hide-emphasis-markers t org-pretty-entities t)
+
 ;; org-mode defaults.
 (add-hook 'org-mode-hook
           '(lambda ()
@@ -346,10 +350,10 @@ Otherwise delegate to the default org-add-note."
 ;;
 ;; org-modern for a modern look to org documents
 ;; 
-(use-package org-modern
-  :ensure t)
-;; apply org-modern globally
-(with-eval-after-load 'org (global-org-modern-mode))
+;; (use-package org-modern
+;;   :ensure t)
+;; ;; apply org-modern globally
+;; (with-eval-after-load 'org (global-org-modern-mode))
 
 
 (setq-default prettify-symbols-alist '(("#+BEGIN_SRC" . "†")
@@ -823,6 +827,51 @@ a communication channel."
 ;;
 (use-package org-download
   :ensure t)
+
+;;
+;; org-modern for a modern look to org documents
+;; 
+;; (use-package org-modern
+;;   :ensure t)
+
+(use-package org-modern
+  :ensure t
+  :custom
+  (org-modern-hide-stars nil)           ; adds extra indentation
+  (org-modern-table nil)
+  ;; org-modern only prettifies bullets listed here - each needs an entry.
+  (org-modern-list
+   '((?- . "•")
+     (?* . "•")
+     (?+ . "‣")))
+  :hook
+  (org-mode . org-modern-mode)
+  (org-agenda-finalize . org-modern-agenda))
+
+;; Use org-indent-mode to dynamically hide leading stars cleanly
+(setq org-startup-indented t)
+
+(use-package org-modern-indent
+  :straight (org-modern-indent :type git :host github :repo "jdtsmith/org-modern-indent")
+  :config                               ; add late to hook
+  (add-hook 'org-mode-hook #'org-modern-indent-mode 90))
+
+;; Heading and agenda face sizes are defined in ds-theme.el - they must be
+;; applied after the theme is loaded otherwise load-theme resets them.
+
+(use-package org-appear
+  :ensure t
+  :hook (org-mode . org-appear-mode)
+  :custom
+  ;; Reveal emphasis markers (*bold*, /italics/, etc.) under cursor
+  (org-appear-autoemphasis t)
+  ;; Reveal hidden parts of links under cursor
+  (org-appear-autolinks t)
+  ;; Reveal sub/superscripts under cursor
+  (org-appear-autosubmarkers t)
+  ;; Optional: Add a tiny delay (in seconds) before it disappears 
+  ;; so it doesn't flicker aggressively as you move past elements
+  (org-appear-delay 0.1))
 
 ;;
 ;; there are issues with these notification methods

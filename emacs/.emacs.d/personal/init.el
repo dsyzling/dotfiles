@@ -97,6 +97,10 @@
       (eval-print-last-sexp)))
   (load bootstrap-file nil 'nomessage))
 
+;; Use Emacs's built-in org; don't let straight fetch org's dev branch
+;; as a dependency (e.g. of org-modern-indent).
+(straight-use-package '(org :type built-in))
+
 ;; config changes made through the customize UI will be stored here
 (setq custom-file (expand-file-name "custom.el" ds-init-dir))
 
