@@ -171,6 +171,20 @@
   :after magit)
 
 ;;
+;; diff-review
+;;  https://github.com/xiaoxinghu/diff-review
+;;
+(use-package diff-review
+  :vc (:url "https://github.com/xiaoxinghu/diff-review" :rev :newest))
+
+(with-eval-after-load 'magit (diff-review-magit-mode))
+
+(with-eval-after-load 'magit
+  (add-hook 'magit-status-sections-hook #'diff-review-magit-insert-worktrees t)
+  (transient-append-suffix 'magit-diff 'magit-stash-show
+    '("v" "Review" diff-review-magit-commits)))
+
+;;
 ;; Forge for working with PRs etc. on Github/Gitlab
 ;;
 ;; Setup for github requires access tokens
