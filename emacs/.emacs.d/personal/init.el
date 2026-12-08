@@ -510,6 +510,9 @@
   :vc (:url "https://github.com/rjprins/markdown-modern"
        :lisp-dir "lisp"
        :rev :newest)
+  :custom
+  ;; A wider reading column (default 80; nil = full window width):
+  (markdown-modern-text-width 140)
   :mode ("\\.md\\'" . markdown-modern-mode))
 
 ;; (package-vc-install
