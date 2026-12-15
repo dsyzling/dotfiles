@@ -154,6 +154,14 @@
 (setq projectile-cache-file (expand-file-name  "projectile.cache" ds-savefile-dir))
 (projectile-mode t)
 
+;; ~/package.json (global npm installs) makes projectile treat $HOME as a
+;; project, so any dir without its own marker resolves to ~ and project-files
+;; lists the whole home dir (e.g. monet hanging on Claude start). Never let
+;; $HOME be a project root.
+(defun ds/projectile-ignore-home-root (root)
+  (unless (and root (file-equal-p root "~/")) root))
+(advice-add 'projectile-project-root :filter-return #'ds/projectile-ignore-home-root)
+
 (require 'eshell)
 (setq eshell-directory-name (expand-file-name "eshell" ds-savefile-dir))
 
