@@ -22,6 +22,10 @@
 ;;   https://willschenk.com/howto/2025/claude_code_in_emacs/
 ;;   https://github.com/stevemolitor/claude-code.el
 ;;
+;; Also see for some further useful helpers - converting claude transcript
+;; into a markdown buffer
+;;   https://www.blogbyben.com/2026/12/claude-code-in-emacs-three-frustrations.html
+;;
 ;; to build for Ubuntu WSL
 ;; https://github.com/emacsmirror/vterm
 ;; sudo apt-get install libtool-bin cmake
