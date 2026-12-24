@@ -282,31 +282,12 @@ this with pprint pp."
 
 
 ;;
-;; Use pyright - replacement for Microsoft Python Language Server.
+;; Python language servers: ty (types, completion, navigation) and ruff (lint, format).
+;; lsp-mode has clients for both and finds them in the project's .venv/bin, which
+;; ds-uv-mode-auto-activate-hook puts on exec-path. Add ty to each project's dev dependencies.
 ;;
-(use-package lsp-pyright
-  :ensure t
-  :config
-  :custom (lsp-pyright-langserver-command "pyright") ;; pyright or basedpyright
-  (setq lsp-pyright-disable-language-services nil
-        lsp-pyright-disable-organize-imports nil
-        lsp-pyright-auto-import-completions t
-        ;; This is required to get completion/docs in libraries 
-        lsp-pyright-use-library-code-for-types t
-        lsp-pyright-multi-root nil
-        ;; off basic or strict - basic is the default.
-        ;; lsp-pyright-typechecking-mode "strict"
-        )
-  ;; Ensure if we're running mypy that generated files do not cause change
-  ;; notifications otherwise this leads to recurring diagnostic checks.
-  (push "[/\\\\]\\.mypy_cache\\'" lsp-file-watch-ignored-directories)
-  :hook (python-mode . (lambda ()
-                         (require 'lsp-pyright)
-                         (lsp-deferred)))
-  :hook (python-ts-mode . (lambda ()
-                            (require 'lsp-pyright)
-                            (lsp-deferred)))
-  )
+(add-hook 'python-mode-hook #'lsp-deferred)
+(add-hook 'python-ts-mode-hook #'lsp-deferred)
 
 ;;
 ;; Emacs interface for Python poetry.
